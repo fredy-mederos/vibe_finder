@@ -105,6 +105,20 @@ func makeItem(_ path: String, kind: Kind, subkind: String = "", size: Int64 = 1,
     }
 }
 
+@Suite struct LibrarySettingsTests {
+    @Test func standardFoldersAndAFolderOfProjectsByItsUsualNames() {
+        #expect(LibrarySettings.standard(home: "/Users/me").folders == [
+            "/Users/me/Documents", "/Users/me/Desktop", "/Users/me/Downloads",
+            "/Users/me/Pictures", "/Users/me/Movies", "/Users/me/Music",
+        ])
+        let entries = ["Library", "Proyectos", "Documents", "Developer", "Recipes", "Applications"]
+        let folders = LibrarySettings.standard(home: "/Users/me", homeEntries: entries).folders
+        #expect(folders.suffix(2) == ["/Users/me/Developer", "/Users/me/Proyectos"])
+        #expect(folders.filter { $0 == "/Users/me/Documents" }.count == 1)
+        #expect(!folders.contains("/Users/me/Recipes"))
+    }
+}
+
 @Suite struct PolicyTests {
     @Test func imageFacts() {
         let png = makeItem("/a/x.png", kind: .images, isUnclear: true)

@@ -412,6 +412,22 @@ private struct TempFolder {
         store.save(settings)
         #expect(UserDefaultsSettingsStore(defaults: defaults, home: "/Users/me").load() == settings)
     }
+
+    @Test func aFolderOfProjectsInTheHomeFolderIsIndexedFromTheStart() throws {
+        let suite = "FinderDataTests-" + UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let home = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).path
+        defer { try? FileManager.default.removeItem(atPath: home) }
+        for folder in ["Documents", "Proyectos", "Recipes"] {
+            try FileManager.default.createDirectory(atPath: home + "/" + folder, withIntermediateDirectories: true)
+        }
+        FileManager.default.createFile(atPath: home + "/code", contents: Data("not a folder".utf8))
+        let folders = UserDefaultsSettingsStore(defaults: defaults, home: home).load().folders
+        #expect(folders.contains(home + "/Proyectos"))
+        #expect(!folders.contains(home + "/Recipes"))
+        #expect(!folders.contains(home + "/code"))
+    }
 }
 
 @Suite struct FileManagerTrashTests {

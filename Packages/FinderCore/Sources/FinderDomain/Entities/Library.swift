@@ -38,8 +38,23 @@ public struct LibrarySettings: Sendable, Equatable, Codable {
     }
 
     /// The folders people keep their things in.
-    public static func standard(home: String) -> LibrarySettings {
-        LibrarySettings(folders: ["Documents", "Desktop", "Downloads", "Pictures", "Movies", "Music"].map { home + "/" + $0 })
+    static let standardFolders = ["Documents", "Desktop", "Downloads", "Pictures", "Movies", "Music"]
+
+    /// Names people give the folder in their home where they keep their code, in any case
+    /// ("Proyectos" is Spanish for projects).
+    static let projectFolderNames: Set<String> = [
+        "developer", "projects", "proyectos", "projets", "projekte", "progetti", "code", "dev", "src",
+        "repos", "repositories", "git", "github", "workspace", "workspaces",
+    ]
+
+    /// The standard folders, plus the ones in the home folder (`homeEntries`, the names of what's in
+    /// it) named the way people name a folder of code projects: the projects show up without anyone
+    /// having to add their folder first.
+    public static func standard(home: String, homeEntries: [String] = []) -> LibrarySettings {
+        let projectFolders = homeEntries
+            .filter { projectFolderNames.contains($0.lowercased()) }
+            .sorted { $0.localizedStandardCompare($1) == .orderedAscending }
+        return LibrarySettings(folders: (standardFolders + projectFolders).map { home + "/" + $0 })
     }
 
     /// The enrichment steps these settings turn off.

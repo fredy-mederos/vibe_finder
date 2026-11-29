@@ -94,7 +94,9 @@ xcodebuild -project VibeFinder.xcodeproj -scheme VibeFinder -configuration Debug
 scripts/install.sh
 ```
 
-The first launch asks for permission to read Documents, Desktop and Downloads. Folders are chosen in
+The first launch asks for permission to read Documents, Desktop and Downloads. Besides those and
+Pictures, Movies and Music, it indexes a folder of code projects right in your home folder when it has
+one of the usual names (Developer, Projects, Proyectos, Code, repos…). Folders are chosen in
 Settings, along with the appearance (like the system, light or dark). The Photos library is never
 listed or looked into, so the app never asks for access to your photos.
 

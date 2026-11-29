@@ -16,9 +16,21 @@ public struct UserDefaultsSettingsStore: SettingsStoring, @unchecked Sendable {
     public func load() -> LibrarySettings {
         guard let data = defaults.data(forKey: Self.key),
               let settings = try? JSONDecoder().decode(LibrarySettings.self, from: data) else {
-            return .standard(home: home)
+            return .standard(home: home, homeEntries: homeFolders())
         }
         return settings
+    }
+
+    /// The names of the folders right in the home folder (not hidden ones, not files).
+    private func homeFolders() -> [String] {
+        let url = URL(fileURLWithPath: home, isDirectory: true)
+        let entries = (try? FileManager.default.contentsOfDirectory(
+            at: url, includingPropertiesForKeys: [.isDirectoryKey, .isPackageKey], options: [.skipsHiddenFiles])) ?? []
+        return entries.compactMap { entry in
+            let values = try? entry.resourceValues(forKeys: [.isDirectoryKey, .isPackageKey])
+            guard values?.isDirectory == true, values?.isPackage != true else { return nil }
+            return entry.lastPathComponent
+        }
     }
 
     public func save(_ settings: LibrarySettings) {
