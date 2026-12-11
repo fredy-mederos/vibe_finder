@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 Personal side project: Vibe Finder, a native macOS app that shows what's in your folders by what
 things are (projects, apps, photos, screenshots, screen recordings, music videos, PDFs…) instead of

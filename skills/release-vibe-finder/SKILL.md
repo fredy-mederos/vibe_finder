@@ -1,6 +1,6 @@
 ---
 name: release-vibe-finder
-description: "Publish a Vibe Finder release end-to-end: check the repository, resolve and confirm the version, build a signed and notarized VibeFinder.dmg, tag it and publish a GitHub release with the DMG. Use when asked to release or publish Vibe Finder, cut a new version, or upload a DMG to GitHub. Not for \"prepare a release\", which only installs a local Release build (see CLAUDE.md)."
+description: "Publish a Vibe Finder release end-to-end: check the repository, resolve and confirm the version, build a signed and notarized VibeFinder.dmg, tag it and publish a GitHub release with the DMG. Use when asked to release or publish Vibe Finder, cut a new version, or upload a DMG to GitHub. Not for \"prepare a release\", which only installs a local Release build (see AGENTS.md)."
 ---
 
 # Release Vibe Finder
@@ -64,4 +64,4 @@ gh release create vX.Y.Z build/VibeFinder.dmg --repo fredy-mederos/vibe_finder \
 - Never publish a build made from uncommitted changes: `scripts/create_dmg.sh` refuses them unless `ALLOW_DIRTY=1`,
   which is only for test builds.
 - Stop and ask before using a version different from the resolved one.
-- Nothing about the user's employer goes into release titles, notes or tags (see CLAUDE.md).
+- Nothing about the user's employer goes into release titles, notes or tags (see AGENTS.md).
